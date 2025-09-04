@@ -1,0 +1,29 @@
+{% extends 'rps/base.html' %}
+{% block title %}Guess{% endblock %}
+{% block content %}
+<div class="grid">
+    <div class="row">
+        <strong>Intentos:</strong> {{ attempts }} / {{ attempts_max }}
+    </div>
+
+
+    {% if hint %}
+    <div class="card">Pista: {{ hint }}</div>
+    {% endif %}
+
+
+    {% if not finished %}
+    <form method="POST" class="row">
+        {% csrf_token %}
+        <input type="number" name="guess" placeholder="Tu número (1-100)" required />
+        <button type="submit">Adivinar</button>
+    </form>
+    {% else %}
+    <div class="card">
+        <p>{{ message }}</p>
+        <p>Puntos obtenidos: <strong>{{ points }}</strong></p>
+        <a href="{% url 'gn:reset' %}"><button>Jugar de nuevo</button></a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
